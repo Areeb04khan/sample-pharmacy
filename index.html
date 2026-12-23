@@ -1524,5 +1524,250 @@
             handleHashChange();
         });
     </script>
+    <!-- FLOATING & HOVERING ADVERTISEMENT WIDGET -->
+<style>
+  #floating-ad-wrapper {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99999;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    animation: adFloatBob 2.8s ease-in-out infinite;
+    transition: transform 0.25s ease;
+  }
+
+  #floating-ad-wrapper:hover {
+    animation-play-state: paused;
+    transform: translateY(-6px) scale(1.03);
+  }
+
+  @keyframes adFloatBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes adPulseGlow {
+    0%, 100% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(245, 197, 66, 0.75); }
+    50% { box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 10px rgba(245, 197, 66, 0); }
+  }
+
+  @keyframes adDotBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.3); }
+  }
+
+  .floating-ad-card {
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    background: linear-gradient(145deg, #063d23 0%, #0b6e3e 100%);
+    color: #ffffff;
+    border: 3px solid #f5c542;
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    position: relative;
+    animation: adPulseGlow 2.4s infinite;
+  }
+
+  .floating-ad-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .floating-ad-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f5c542;
+    color: #063d23;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .floating-ad-dot {
+    width: 8px;
+    height: 8px;
+    background: #d90429;
+    border-radius: 50%;
+    display: inline-block;
+    animation: adDotBlink 1.2s infinite;
+  }
+
+  .floating-ad-min-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border: none;
+    color: #ffffff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .floating-ad-min-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .floating-ad-title {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    color: #ffffff;
+  }
+
+  .floating-ad-sub {
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #e2f5ea;
+    margin: 0 0 14px;
+  }
+
+  .floating-ad-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .floating-ad-phone:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.02);
+  }
+
+  .floating-ad-wa-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    box-sizing: border-box;
+    background: #25D366;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.45);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .floating-ad-wa-btn:hover {
+    background: #1ebe5d;
+    transform: scale(1.03);
+  }
+
+  .floating-ad-pill {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #063d23, #0b6e3e);
+    color: #ffffff;
+    border: 3px solid #f5c542;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  #floating-ad-wrapper.minimized .floating-ad-card {
+    display: none;
+  }
+
+  #floating-ad-wrapper.minimized .floating-ad-pill {
+    display: inline-flex;
+  }
+
+  @media (max-width: 480px) {
+    #floating-ad-wrapper {
+      bottom: 14px;
+      right: 14px;
+    }
+    .floating-ad-card {
+      width: 290px;
+      padding: 15px;
+    }
+  }
+
+  @media print {
+    #floating-ad-wrapper {
+      display: none !important;
+    }
+  }
+</style>
+
+<div id="floating-ad-wrapper" role="complementary" aria-label="Website Development Advertisement">
+  <!-- Expanded Card -->
+  <div class="floating-ad-card">
+    <div class="floating-ad-header">
+      <span class="floating-ad-badge">
+        <span class="floating-ad-dot"></span>
+        Get Your Own Website
+      </span>
+      <button type="button" class="floating-ad-min-btn" id="ad-minimize-btn" title="Minimize">&minus;</button>
+    </div>
+
+    <p class="floating-ad-title">Contact Areeb for Your Own Website</p>
+    <p class="floating-ad-sub">Want a UP FSDA compliant pharmacy website like this? Call or WhatsApp now!</p>
+
+    <a href="tel:+919580111566" class="floating-ad-phone">
+      <span>&#128222;</span>
+      <span>+91 9580111566</span>
+    </a>
+
+    <a href="https://wa.me/919580111566?text=Hi%20Areeb%2C%20I%20want%20my%20own%20pharmacy%20website."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="floating-ad-wa-btn">
+      <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path d="M16.002 2.667C8.636 2.667 2.667 8.636 2.667 16c0 2.353.615 4.652 1.783 6.678L2.667 29.333l6.83-1.792A13.28 13.28 0 0 0 16.002 29.333C23.368 29.333 29.333 23.368 29.333 16S23.368 2.667 16.002 2.667zm0 24.444a11.09 11.09 0 0 1-5.656-1.547l-.405-.24-4.053 1.063 1.082-3.952-.264-.42A11.08 11.08 0 0 1 4.89 16c0-6.127 4.985-11.111 11.112-11.111 6.126 0 11.111 4.984 11.111 11.111 0 6.127-4.985 11.111-11.111 11.111zm6.095-8.322c-.334-.167-1.977-.976-2.283-1.087-.306-.111-.529-.167-.752.167-.223.334-.863 1.087-1.058 1.31-.195.223-.39.25-.724.083-.334-.167-1.41-.52-2.685-1.658-.993-.886-1.663-1.98-1.858-2.314-.195-.334-.021-.515.146-.681.15-.149.334-.39.501-.585.167-.195.223-.334.334-.557.111-.223.056-.418-.028-.585-.083-.167-.752-1.812-1.03-2.48-.271-.651-.547-.563-.752-.573-.195-.01-.418-.012-.641-.012s-.585.084-.891.418c-.306.334-1.169 1.142-1.169 2.785s1.197 3.23 1.364 3.453c.167.223 2.356 3.597 5.708 5.044.797.344 1.42.55 1.905.704.8.254 1.528.218 2.104.132.642-.096 1.977-.808 2.255-1.588.278-.78.278-1.448.195-1.588-.084-.139-.306-.223-.641-.39z"/>
+      </svg>
+      <span>WhatsApp Areeb Now</span>
+    </a>
+  </div>
+
+  <!-- Minimized Pill -->
+  <button type="button" class="floating-ad-pill" id="ad-expand-btn">
+    <span class="floating-ad-dot"></span>
+    <span>Contact Areeb (+91 9580111566)</span>
+  </button>
+</div>
+
+<script>
+  (function () {
+    const adWrapper = document.getElementById('floating-ad-wrapper');
+    const minBtn = document.getElementById('ad-minimize-btn');
+    const expandBtn = document.getElementById('ad-expand-btn');
+
+    if (minBtn && expandBtn && adWrapper) {
+      minBtn.addEventListener('click', () => adWrapper.classList.add('minimized'));
+      expandBtn.addEventListener('click', () => adWrapper.classList.remove('minimized'));
+    }
+  })();
+</script>
+<!-- END FLOATING & HOVERING ADVERTISEMENT WIDGET -->
 </body>
 </html>
